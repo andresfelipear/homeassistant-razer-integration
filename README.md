@@ -4,8 +4,9 @@ Control your studio smart bulb brightness using the Command Dial on your Razer B
 
 ## 🎮 Features
 
-- **Rotate clockwise**: Increase brightness by ~10%
-- **Rotate counterclockwise**: Decrease brightness by ~10%
+- **Command Dial - Rotate clockwise**: Increase brightness by ~10%
+- **Command Dial - Rotate counterclockwise**: Decrease brightness by ~10%
+- **M2 Key (or any key) - Toggle**: Quick switch between 15% (normal) and 75% (video call)
 - Seamless integration with Home Assistant
 - Works with Hubspace smart bulbs (and other HA-supported bulbs)
 
@@ -107,6 +108,18 @@ HA_URL=http://localhost:8123
 
 **Note:** If you use different keys (e.g., F11/F12), update the hotkeys in `brightness_control.ahk` accordingly.
 
+### 8. Configure M2 Key for Video Call Toggle (Optional)
+
+If you want a quick toggle between normal (15%) and call brightness (75%):
+
+1. In Razer Synapse 4, go to **Customize**
+2. Select the **M2** key (or any key you prefer)
+3. Select **LAUNCH** → **Program**
+4. Click the folder icon and browse to: `toggle_call_brightness.bat`
+5. Click **SAVE**
+
+Now pressing M2 will instantly switch between normal and call lighting!
+
 ## 📁 Project Structure
 
 ```
@@ -116,6 +129,8 @@ HA_URL=http://localhost:8123
 ├── brightness_control.ahk      # AutoHotkey script (intercepts keyboard shortcuts)
 ├── increase_brightness.ps1     # Increase brightness script
 ├── decrease_brightness.ps1     # Decrease brightness script
+├── toggle_call_brightness.ps1  # Toggle between 15% and 75% (for video calls)
+├── toggle_call_brightness.bat  # Batch wrapper for Synapse (launches the .ps1)
 ├── test_brightness.ps1         # Test script
 ├── .env                        # Your credentials (NOT committed)
 ├── .env.example                # Template for .env (commit this)
@@ -135,9 +150,20 @@ HA_URL=http://localhost:8123
 
 ## 🚀 Usage
 
-Once configured, simply rotate the Command Dial on your keyboard:
-- **Clockwise** = Brighter 🔆
-- **Counterclockwise** = Dimmer 🔅
+Once configured:
+- **Command Dial Clockwise** = Brighter 🔆
+- **Command Dial Counterclockwise** = Dimmer 🔅
+- **M2 Key** = Toggle between normal (15%) and call mode (75%) 📹
+
+### Customize Brightness Levels
+
+You can edit the brightness levels in `toggle_call_brightness.ps1`:
+```powershell
+$normalBrightnessPercent = 15   # Normal working brightness (0-100%)
+$callBrightnessPercent = 75     # Video call brightness (0-100%)
+```
+
+Just use percentages - the script automatically converts them to Home Assistant's 0-255 scale!
 
 ## 🐛 Troubleshooting
 

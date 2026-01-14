@@ -11,22 +11,22 @@ scriptDir := A_ScriptDir
 ; Using >! for Right Alt specifically
 ^>!F13::
 {
-    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "' scriptDir '\increase_brightness.ps1"'
+    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -NoProfile -File "' scriptDir '\increase_brightness.ps1"', , 'Hide'
 }
 
 ; Ctrl + Right Alt + F14 = Decrease Brightness (Counterclockwise)
 ^>!F14::
 {
-    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "' scriptDir '\decrease_brightness.ps1"'
+    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -NoProfile -File "' scriptDir '\decrease_brightness.ps1"', , 'Hide'
 }
 
 ; Also support any Alt key (left or regular) as fallback
 ^!F13::
 {
-    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "' scriptDir '\increase_brightness.ps1"'
+    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -NoProfile -File "' scriptDir '\increase_brightness.ps1"', , 'Hide'
 }
 
 ^!F14::
 {
-    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File "' scriptDir '\decrease_brightness.ps1"'
+    Run 'powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -NoProfile -File "' scriptDir '\decrease_brightness.ps1"', , 'Hide'
 }
