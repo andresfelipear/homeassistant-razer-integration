@@ -77,20 +77,35 @@ HA_URL=http://localhost:8123
 .\decrease_brightness.ps1
 ```
 
-### 6. Configure Razer Synapse 4
+### 6. Install and Configure AutoHotkey
+
+1. **Download and Install AutoHotkey v2:** https://www.autohotkey.com/
+2. **Run the script:** Double-click `brightness_control.ahk` in the project folder
+3. You should see a green "H" icon in your system tray
+4. **Make it run on startup (optional):**
+   - Press `Win + R`, type `shell:startup`, press Enter
+   - Create a shortcut to `brightness_control.ahk` in that folder
+
+### 7. Configure Razer Synapse 4
 
 1. Open Razer Synapse 4
 2. Select your BlackWidow V4 Pro keyboard
 3. Go to Customize → Command Dial
 4. **Clockwise rotation:**
-   - Action: Launch Program
-   - Program: `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
-   - Arguments: `-ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\Documents\BCIT\Side-Projects\Home-assistant\increase_brightness.ps1"`
+   - Action: **Keyboard Function**
+   - Function: `F13` (or any unused F-key)
+   - Include Modifier(s): ✅ Enabled
+   - Check: **CTRL** and **ALT**
+   - Click **SAVE**
 
 5. **Counterclockwise rotation:**
-   - Action: Launch Program
-   - Program: `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
-   - Arguments: `-ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\Documents\BCIT\Side-Projects\Home-assistant\decrease_brightness.ps1"`
+   - Action: **Keyboard Function**
+   - Function: `F14` (or any unused F-key)
+   - Include Modifier(s): ✅ Enabled
+   - Check: **CTRL** and **ALT**
+   - Click **SAVE**
+
+**Note:** If you use different keys (e.g., F11/F12), update the hotkeys in `brightness_control.ahk` accordingly.
 
 ## 📁 Project Structure
 
@@ -98,6 +113,7 @@ HA_URL=http://localhost:8123
 .
 ├── config/                      # Home Assistant data (auto-generated, NOT committed)
 ├── docker-compose.yml          # Docker setup for Home Assistant
+├── brightness_control.ahk      # AutoHotkey script (intercepts keyboard shortcuts)
 ├── increase_brightness.ps1     # Increase brightness script
 ├── decrease_brightness.ps1     # Decrease brightness script
 ├── test_brightness.ps1         # Test script
@@ -106,6 +122,8 @@ HA_URL=http://localhost:8123
 ├── .gitignore                  # Git ignore rules
 └── README.md                   # This file
 ```
+
+**Important:** All PowerShell scripts and the AutoHotkey script must remain in the same directory. The scripts use relative paths to find each other.
 
 **Note:** The `config/` folder is automatically created by Home Assistant and contains runtime data (databases, logs, dependencies). It's ignored by git and will be recreated when you run `docker-compose up`.
 
